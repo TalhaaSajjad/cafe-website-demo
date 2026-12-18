@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sync Cafe — Coffee, Shakes & Late Nights in DHA Phase 6, Karachi</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Sync Cafe, Bukhari Commercial, DHA Phase 6, Karachi. Specialty lattes, strawberry shakes, kunafa brownies and outdoor seating — open till 2 AM.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<style>
+  :root{
+    --espresso:#1c1410;
+    --roast:#2a1e18;
+    --crema:#f3e7d6;
+    --foam:#fbf6ef;
+    --caramel:#c98a4b;
+    --berry:#e2485f;
+    --mint:#7fc8a9;
+    --muted:#b9a693;
+    --radius:22px;
+    --serif:"Fraunces", Georgia, serif;
+    --sans:"Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--espresso);color:var(--crema);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+  /* NAV */
+  nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s, backdrop-filter .3s, padding .3s;padding:22px 0}
+  nav.scrolled{background:rgba(28,20,16,.82);backdrop-filter:blur(14px);padding:14px 0;border-bottom:1px solid rgba(243,231,214,.08)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between}
+  .logo{font-family:var(--serif);font-size:28px;font-weight:600;letter-spacing:-.5px;display:flex;align-items:center;gap:10px}
+  .logo .wave{display:inline-flex;gap:3px;align-items:flex-end;height:20px}
+  .logo .wave i{width:4px;background:var(--caramel);border-radius:2px;animation:eq 1.2s ease-in-out infinite}
+  .logo .wave i:nth-child(1){height:8px;animation-delay:0s}
+  .logo .wave i:nth-child(2){height:18px;animation-delay:.2s}
+  .logo .wave i:nth-child(3){height:12px;animation-delay:.4s}
+  @keyframes eq{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1)}}
+  .links{display:flex;gap:34px;font-size:15px;color:var(--muted)}
+  .links a{transition:color .2s}
+  .links a:hover{color:var(--crema)}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .2s, box-shadow .2s, background .2s}
+  .btn-primary{background:var(--caramel);color:var(--espresso)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px rgba(201,138,75,.7)}
+  .btn-ghost{border:1px solid rgba(243,231,214,.25)}
+  .btn-ghost:hover{background:rgba(243,231,214,.08)}
+  .nav-cta{padding:10px 20px}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;align-items:center;position:relative;padding:120px 0 80px;
+    background:
+      radial-gradient(900px 600px at 85% 30%, rgba(201,138,75,.22), transparent 60%),
+      radial-gradient(600px 500px at 10% 90%, rgba(226,72,95,.14), transparent 60%),
+      var(--espresso)}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--caramel);font-weight:600;margin-bottom:26px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(127,200,169,.6);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(127,200,169,.6)}70%{box-shadow:0 0 0 12px rgba(127,200,169,0)}100%{box-shadow:0 0 0 0 rgba(127,200,169,0)}}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(48px,7vw,96px);line-height:.98;letter-spacing:-2px}
+  h1 em{font-style:italic;color:var(--caramel)}
+  .hero p.lead{font-size:19px;color:var(--muted);max-width:500px;margin:28px 0 38px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-stats{display:flex;gap:40px;margin-top:56px;padding-top:30px;border-top:1px solid rgba(243,231,214,.1)}
+  .stat b{display:block;font-family:var(--serif);font-size:34px;font-weight:600;color:var(--foam)}
+  .stat span{font-size:13px;color:var(--muted)}
+  .stars{color:var(--caramel);letter-spacing:2px;font-size:14px}
+
+  .cup-stage{position:relative;aspect-ratio:1;max-width:520px;justify-self:center;width:100%}
+  .cup-stage .ring{position:absolute;inset:6%;border-radius:50%;border:1px dashed rgba(243,231,214,.15);animation:spin 40s linear infinite}
+  .cup-stage .ring.r2{inset:16%;border-style:solid;border-color:rgba(201,138,75,.2);animation-duration:60s;animation-direction:reverse}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .cup-stage svg.cup{position:absolute;inset:0;width:100%;height:100%}
+  .steam path{fill:none;stroke:rgba(243,231,214,.5);stroke-width:5;stroke-linecap:round;stroke-dasharray:120;stroke-dashoffset:120;animation:steam 3.2s ease-in-out infinite}
+  .steam path:nth-child(2){animation-delay:.8s}
+  .steam path:nth-child(3){animation-delay:1.6s}
+  @keyframes steam{0%{stroke-dashoffset:120;opacity:0;transform:translateY(10px)}40%{opacity:1}100%{stroke-dashoffset:-120;opacity:0;transform:translateY(-20px)}}
+  .badge{position:absolute;background:var(--foam);color:var(--espresso);border-radius:18px;padding:14px 18px;font-size:13px;font-weight:600;box-shadow:0 20px 40px -15px rgba(0,0,0,.6);display:flex;align-items:center;gap:10px;animation:float 5s ease-in-out infinite}
+  .badge small{display:block;font-weight:500;color:#7a6656;font-size:11px}
+  .badge .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:18px}
+  .b1{top:12%;left:-4%}
+  .b1 .ic{background:#fde3e7}
+  .b2{bottom:14%;right:-6%;animation-delay:1.5s}
+  .b2 .ic{background:#f6e6d3}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+  /* MARQUEE */
+  .marquee{background:var(--caramel);color:var(--espresso);overflow:hidden;padding:18px 0;transform:rotate(-1.5deg);margin:0 -20px;position:relative;z-index:2}
+  .track{display:flex;gap:48px;width:max-content;animation:scroll 32s linear infinite;font-family:var(--serif);font-size:26px;font-style:italic;white-space:nowrap}
+  .track span::after{content:"✦";margin-left:48px;font-style:normal;font-size:18px;vertical-align:middle}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* SECTIONS */
+  section{padding:130px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:60px;flex-wrap:wrap}
+  .kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--caramel);font-weight:600;margin-bottom:16px}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5vw,64px);line-height:1.02;letter-spacing:-1.2px}
+  h2 em{font-style:italic;color:var(--caramel)}
+  .sec-head p{max-width:400px;color:var(--muted)}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .feature{background:var(--roast);border:1px solid rgba(243,231,214,.07);border-radius:var(--radius);padding:38px 32px;position:relative;overflow:hidden;transition:transform .3s, border-color .3s}
+  .feature:hover{transform:translateY(-6px);border-color:rgba(201,138,75,.4)}
+  .feature .num{font-family:var(--serif);font-size:15px;color:var(--caramel);margin-bottom:60px;display:block}
+  .feature h3{font-family:var(--serif);font-weight:600;font-size:26px;margin-bottom:10px;color:var(--foam)}
+  .feature p{color:var(--muted);font-size:15px}
+  .feature .glyph{position:absolute;right:-10px;top:-10px;font-size:120px;opacity:.06;font-family:var(--serif)}
+
+  /* MENU */
+  .menu{background:var(--foam);color:var(--espresso);border-radius:48px 48px 0 0}
+  .menu .sec-head p{color:#7a6656}
+  .tabs{display:flex;gap:10px;margin-bottom:40px;flex-wrap:wrap}
+  .tab{padding:12px 22px;border-radius:999px;border:1px solid rgba(28,20,16,.15);font-weight:500;font-size:14px;cursor:pointer;background:none;font-family:inherit;color:var(--espresso);transition:all .2s}
+  .tab.active,.tab:hover{background:var(--espresso);color:var(--foam);border-color:var(--espresso)}
+  .menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+  .item{background:#fff;border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:16px;box-shadow:0 1px 0 rgba(28,20,16,.06);transition:transform .25s, box-shadow .25s;animation:fadeUp .5s both}
+  .item:hover{transform:translateY(-4px);box-shadow:0 24px 40px -20px rgba(28,20,16,.25)}
+  .item .art{height:150px;border-radius:16px;display:grid;place-items:center;position:relative;overflow:hidden}
+  .item .art svg{width:90px;height:90px}
+  .item h4{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.15}
+  .item p{font-size:14px;color:#7a6656;flex:1}
+  .tag{align-self:flex-start;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:#fde3e7;color:#b52a40}
+  .tag.cat{background:#f3ebe0;color:#7a6656}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .menu-note{margin-top:36px;font-size:14px;color:#7a6656;text-align:center}
+
+  /* SIGNATURE */
+  .signature{background:var(--foam);color:var(--espresso);padding-top:0}
+  .sig-card{background:var(--espresso);color:var(--crema);border-radius:40px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;min-height:480px}
+  .sig-text{padding:70px 60px;display:flex;flex-direction:column;justify-content:center}
+  .sig-text h2{margin-bottom:22px}
+  .sig-text p{color:var(--muted);margin-bottom:34px;max-width:420px}
+  .sig-visual{background:radial-gradient(circle at 50% 55%, #e2485f 0%, #a8243a 55%, #5c1320 100%);display:grid;place-items:center;position:relative}
+  .sig-visual svg{width:72%;max-width:340px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.4))}
+  .sig-visual .chip{position:absolute;bottom:28px;left:28px;background:rgba(251,246,239,.15);backdrop-filter:blur(8px);padding:10px 16px;border-radius:999px;font-size:13px;color:#fff;font-weight:500}
+
+  /* REVIEWS */
+  .rating-band{display:grid;grid-template-columns:auto 1fr;gap:70px;align-items:center}
+  .big-score{font-family:var(--serif);font-size:180px;line-height:.85;color:var(--foam);letter-spacing:-6px}
+  .big-score small{font-size:40px;color:var(--muted);letter-spacing:0}
+  .bars{display:flex;flex-direction:column;gap:14px}
+  .bars .row{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;font-size:14px;color:var(--muted)}
+  .bar{height:8px;border-radius:99px;background:rgba(243,231,214,.08);overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--caramel),#e6b17c);border-radius:99px;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+  .praise{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .praise span{padding:10px 18px;border-radius:999px;border:1px solid rgba(243,231,214,.15);font-size:14px}
+
+  /* VISIT */
+  .visit{background:var(--roast)}
+  .visit-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:30px}
+  .info-card{background:var(--espresso);border-radius:var(--radius);padding:44px;display:flex;flex-direction:column;gap:30px;border:1px solid rgba(243,231,214,.07)}
+  .info-row{display:flex;gap:18px}
+  .info-row .ic{width:46px;height:46px;flex:none;border-radius:14px;background:rgba(201,138,75,.15);display:grid;place-items:center;color:var(--caramel)}
+  .info-row h5{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:4px}
+  .info-row p{font-size:17px;color:var(--foam)}
+  .map{border-radius:var(--radius);overflow:hidden;position:relative;min-height:420px;background:
+      linear-gradient(rgba(42,30,24,.3),rgba(42,30,24,.3)),
+      repeating-linear-gradient(0deg, transparent 0 58px, rgba(243,231,214,.05) 58px 60px),
+      repeating-linear-gradient(90deg, transparent 0 58px, rgba(243,231,214,.05) 58px 60px),
+      #241a15;display:grid;place-items:center}
+  .map .road{position:absolute;background:rgba(243,231,214,.09)}
+  .map .pin{position:relative;text-align:center}
+  .map .pin .p{width:66px;height:66px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--caramel);display:grid;place-items:center;margin:0 auto 18px;box-shadow:0 20px 40px -10px rgba(201,138,75,.7);animation:bob 2.4s ease-in-out infinite}
+  .map .pin .p span{transform:rotate(45deg);font-family:var(--serif);font-weight:600;font-size:22px;color:var(--espresso)}
+  @keyframes bob{0%,100%{transform:rotate(-45deg) translate(0,0)}50%{transform:rotate(-45deg) translate(6px,-6px)}}
+  .map .pin b{font-family:var(--serif);font-size:24px;display:block}
+  .map .pin small{color:var(--muted)}
+
+  /* CTA + FOOTER */
+  .cta{text-align:center;padding:140px 0;background:radial-gradient(700px 400px at 50% 100%, rgba(201,138,75,.25), transparent 70%)}
+  .cta h2{font-size:clamp(44px,7vw,92px);margin-bottom:34px}
+  footer{border-top:1px solid rgba(243,231,214,.08);padding:40px 0;font-size:14px;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .demo-note{font-size:12px;opacity:.7}
+
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s, transform .9s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .links{display:none}
+    .hero .wrap,.sig-card,.visit-grid,.rating-band{grid-template-columns:1fr}
+    .cup-stage{max-width:380px}
+    .about-grid{grid-template-columns:1fr}
+    .sig-text{padding:48px 32px}
+    .sig-visual{min-height:340px}
+    .big-score{font-size:130px}
+    .rating-band{gap:40px}
+    section{padding:90px 0}
+    .b1{left:0}.b2{right:0}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo"><span class="wave"><i></i><i></i><i></i></span>sync</a>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit</a>
+    </div>
+    <a href="#visit" class="btn btn-primary nav-cta">Find us</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>Open late · until 2 AM</div>
+      <h1>Good coffee,<br>in <em>sync</em> with<br>your night.</h1>
+      <p class="lead">Velvet lattes, strawberry everything and kunafa brownies, served out on the terrace in Bukhari Commercial, DHA Phase 6.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn btn-primary">Explore the menu →</a>
+        <a href="#visit" class="btn btn-ghost">Get directions</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>4.0</b><span class="stars">★★★★☆</span><br><span>Google rating</span></div>
+        <div class="stat"><b>567</b><span>Google reviews</span></div>
+        <div class="stat"><b>2 AM</b><span>Closing time</span></div>
+      </div>
+    </div>
+
+    <div class="cup-stage">
+      <div class="ring"></div><div class="ring r2"></div>
+      <svg class="cup" viewBox="0 0 500 500" aria-hidden="true">
+        <defs>
+          <linearGradient id="cupG" x1="0" x2="1">
+            <stop offset="0" stop-color="#fbf6ef"/><stop offset="1" stop-color="#e6d6c1"/>
+          </linearGradient>
+          <radialGradient id="coffeeG" cx=".5" cy=".5" r=".6">
+            <stop offset="0" stop-color="#d9a26a"/><stop offset=".55" stop-color="#9a5f33"/><stop offset="1" stop-color="#5a341c"/>
+          </radialGradient>
+        </defs>
+        <g class="steam">
+          <path d="M210 175 C 190 145, 230 125, 210 95 S 225 55, 210 35"/>
+          <path d="M250 170 C 230 140, 270 120, 250 90 S 265 50, 250 30"/>
+          <path d="M290 175 C 270 145, 310 125, 290 95 S 305 55, 290 35"/>
+        </g>
+        <ellipse cx="250" cy="410" rx="170" ry="28" fill="rgba(0,0,0,.35)"/>
+        <ellipse cx="250" cy="392" rx="160" ry="30" fill="#e6d6c1"/>
+        <ellipse cx="250" cy="386" rx="138" ry="22" fill="#fbf6ef"/>
+        <path d="M352 240 C 420 240, 420 330, 345 330" fill="none" stroke="#e6d6c1" stroke-width="22" stroke-linecap="round"/>
+        <path d="M130 210 L 370 210 L 352 340 C 348 368, 320 382, 290 382 L 210 382 C 180 382, 152 368, 148 340 Z" fill="url(#cupG)"/>
+        <ellipse cx="250" cy="210" rx="120" ry="26" fill="#d8c5ad"/>
+        <ellipse cx="250" cy="212" rx="108" ry="21" fill="url(#coffeeG)"/>
+        <path d="M250 198 c -14 -10 -32 4 -18 18 l 18 14 l 18 -14 c 14 -14 -4 -28 -18 -18 z" fill="#f3e7d6" opacity=".9"/>
+      </svg>
+      <div class="badge b1"><div class="ic">🍓</div><div>Strawberry Cheese Shake<small>Crowd favourite</small></div></div>
+      <div class="badge b2"><div class="ic">☕</div><div>Toffee Nut Latte<small>Popular pick</small></div></div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee"><div class="track">
+  <span>Toffee Nut Latte</span><span>Strawberry Mojito</span><span>New York Cheese Latte</span><span>Chocolate Kunafa Brownie</span><span>Spanish Latte Macchiato</span><span>Strawberry Cheese Shake</span>
+  <span>Toffee Nut Latte</span><span>Strawberry Mojito</span><span>New York Cheese Latte</span><span>Chocolate Kunafa Brownie</span><span>Spanish Latte Macchiato</span><span>Strawberry Cheese Shake</span>
+</div></div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="kicker">The Sync vibe</div><h2>Your spot for<br><em>late</em> coffee.</h2></div>
+      <p>A neighbourhood coffee shop in DHA where the espresso runs late, the shakes come thick and there's always room outside.</p>
+    </div>
+    <div class="about-grid">
+      <div class="feature reveal"><span class="glyph">☾</span><span class="num">01</span><h3>Open till 2 AM</h3><p>After dinner, after a match, after a long day. We're still pouring when the rest of the city has closed.</p></div>
+      <div class="feature reveal"><span class="glyph">✿</span><span class="num">02</span><h3>Outdoor seating</h3><p>Grab a table outside on Karachi's cooler evenings, with an iced latte and good company.</p></div>
+      <div class="feature reveal"><span class="glyph">◐</span><span class="num">03</span><h3>Coffee & dessert</h3><p>Specialty lattes with cheesecake-inspired twists, plus brownies and croissants to go with them.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="kicker">Menu highlights</div><h2>What everyone's<br><em>ordering.</em></h2></div>
+      <p>Around Rs 1,000–2,000 per person. Here are the drinks and desserts our guests keep coming back for.</p>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-f="all">All</button>
+      <button class="tab" data-f="coffee">Coffee</button>
+      <button class="tab" data-f="cold">Shakes & Coolers</button>
+      <button class="tab" data-f="dessert">Desserts</button>
+    </div>
+    <div class="menu-grid" id="grid"></div>
+    <p class="menu-note">Ask at the counter for today's full menu.</p>
+  </div>
+</section>
+
+<section class="signature">
+  <div class="wrap">
+    <div class="sig-card reveal">
+      <div class="sig-text">
+        <div class="kicker">Signature</div>
+        <h2>The <em>Strawberry</em><br>Cheese Shake.</h2>
+        <p>Thick, creamy and pink, with a cheesecake finish. It's one of the most-ordered items at Sync. Get a Strawberry Mojito on the side if you want something lighter.</p>
+        <a href="#visit" class="btn btn-primary" style="align-self:flex-start">Come try it →</a>
+      </div>
+      <div class="sig-visual">
+        <svg viewBox="0 0 300 380" aria-hidden="true">
+          <rect x="168" y="10" width="14" height="120" rx="7" fill="#7fc8a9" transform="rotate(12 175 70)"/>
+          <path d="M70 90 C 70 40, 230 40, 230 90 Z" fill="#fbf6ef"/>
+          <circle cx="150" cy="44" r="16" fill="#e2485f"/>
+          <path d="M150 28 q 6 -14 16 -10" stroke="#3d7a4f" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M60 95 L 240 95 L 215 350 C 213 365, 200 372, 185 372 L 115 372 C 100 372, 87 365, 85 350 Z" fill="rgba(255,255,255,.25)" stroke="rgba(255,255,255,.6)" stroke-width="4"/>
+          <path d="M66 120 L 234 120 L 214 345 C 212 356, 202 362, 190 362 L 110 362 C 98 362, 88 356, 86 345 Z" fill="#f7a8b5"/>
+          <path d="M70 160 C 110 150, 190 175, 230 160 L 226 200 C 190 212, 110 190, 74 200 Z" fill="#fbd3da"/>
+          <path d="M80 260 C 120 250, 180 272, 220 258 L 217 290 C 180 300, 120 280, 83 292 Z" fill="#e2485f" opacity=".5"/>
+          <rect x="60" y="88" width="180" height="12" rx="6" fill="rgba(255,255,255,.7)"/>
+        </svg>
+        <div class="chip">🍓 Popular at Sync</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="rating-band reveal">
+      <div>
+        <div class="kicker">On Google</div>
+        <div class="big-score">4.0<small>/5</small></div>
+        <div class="stars" style="font-size:22px;margin-top:10px">★★★★☆</div>
+        <p style="color:var(--muted);margin-top:6px">Based on 567 Google reviews</p>
+      </div>
+      <div>
+        <h2 style="margin-bottom:34px">What guests<br><em>talk about.</em></h2>
+        <div class="bars" id="bars">
+          <div class="row"><span>Brownies</span><div class="bar"><i data-w="88%"></i></div></div>
+          <div class="row"><span>Iced Caramel Latte</span><div class="bar"><i data-w="80%"></i></div></div>
+          <div class="row"><span>Outdoor seating</span><div class="bar"><i data-w="72%"></i></div></div>
+          <div class="row"><span>Croissants</span><div class="bar"><i data-w="60%"></i></div></div>
+        </div>
+        <div class="praise"><span>Ambiance</span><span>Late nights</span><span>Coffee that isn't too sweet</span><span>Strawberry drinks</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="kicker">Visit us</div><h2>Find us in<br><em>Bukhari Commercial.</em></h2></div>
+      <p>Dine in, take it outside, or order pickup and delivery through Google.</p>
+    </div>
+    <div class="visit-grid">
+      <div class="info-card reveal">
+        <div class="info-row"><div class="ic">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s-7-6.2-7-12a7 7 0 1 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          </div><div><h5>Address</h5><p>27C Shop, Lane 13, Bukhari Commercial Area,<br>DHA Phase 6, Karachi 75500</p></div></div>
+        <div class="info-row"><div class="ic">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div><div><h5>Hours</h5><p>Open daily · closes 2 AM</p></div></div>
+        <div class="info-row"><div class="ic">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 7h18M6 7v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7M9 7V4h6v3"/></svg>
+          </div><div><h5>Price range</h5><p>Rs 1,000–2,000 per person</p></div></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px">
+          <a class="btn btn-primary" target="_blank" rel="noopener" href="https://maps.google.com/?q=Sync+Cafe+Bukhari+Commercial+DHA+Phase+6+Karachi">Get directions →</a>
+        </div>
+      </div>
+      <div class="map reveal">
+        <div class="road" style="left:0;right:0;top:46%;height:26px"></div>
+        <div class="road" style="top:0;bottom:0;left:30%;width:22px"></div>
+        <div class="road" style="top:0;bottom:0;right:18%;width:14px"></div>
+        <div class="pin"><div class="p"><span>s</span></div><b>Sync Cafe</b><small>Lane 13 · Bukhari Commercial</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap reveal">
+    <div class="kicker">See you tonight</div>
+    <h2>Stay out late.<br><em>Get in sync.</em></h2>
+    <a href="#visit" class="btn btn-primary">Plan your visit →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><b style="color:var(--crema);font-family:var(--serif);font-size:18px">sync</b> &nbsp;·&nbsp; DHA Phase 6, Karachi</span>
+    <span class="demo-note">Concept demo website: not the official Sync Cafe site.</span>
+  </div>
+</footer>
+
+<script>
+  const items = [
+    {n:"Toffee Nut Latte", c:"coffee", d:"Espresso and steamed milk with buttery toffee-nut sweetness.", pop:1, bg:"#f6e6d3", k:"latte"},
+    {n:"New York Cheese Latte", c:"coffee", d:"A latte with a cheesecake twist, creamy and a little tangy.", pop:1, bg:"#f3ebe0", k:"latte"},
+    {n:"Spanish Latte Macchiato", c:"coffee", d:"Layered espresso with sweet condensed milk.", bg:"#efe0cc", k:"latte"},
+    {n:"Iced Latte", c:"coffee", d:"Our latte over ice. Comes hot or cold.", bg:"#e7efe9", k:"iced"},
+    {n:"Iced Caramel Latte", c:"coffee", d:"Chilled espresso, milk and caramel.", bg:"#f6e6d3", k:"iced"},
+    {n:"Cold Coffee", c:"cold", d:"Blended, chilled and smooth, for hot Karachi days.", bg:"#efe0cc", k:"iced"},
+    {n:"Strawberry Cheese Shake", c:"cold", d:"Thick strawberry shake with a cheesecake finish.", pop:1, bg:"#fde3e7", k:"shake"},
+    {n:"Strawberry Mojito", c:"cold", d:"A bright, fizzy mint and strawberry cooler.", pop:1, bg:"#fde3e7", k:"mojito"},
+    {n:"Strawberry Shake", c:"cold", d:"The classic pink shake.", bg:"#fbe9ec", k:"shake"},
+    {n:"Chocolate Kunafa Brownie", c:"dessert", d:"Fudgy brownie topped with crisp kunafa.", pop:1, bg:"#efe0cc", k:"brownie"},
+    {n:"Chocolate Brownie", c:"dessert", d:"Rich and dense, the way a brownie should be.", bg:"#f3ebe0", k:"brownie"},
+    {n:"Croissant", c:"dessert", d:"Flaky and buttery. Goes with any coffee.", bg:"#f6e6d3", k:"croissant"},
+  ];
+  const art = {
+    latte:`<svg viewBox="0 0 100 100"><path d="M22 38h56l-6 40c-1 7-7 12-14 12H42c-7 0-13-5-14-12z" fill="#fff"/><path d="M76 46c12 0 12 18 0 18" stroke="#fff" stroke-width="6" fill="none"/><ellipse cx="50" cy="38" rx="28" ry="7" fill="#9a5f33"/><path d="M50 34c-4-3-9 1-5 5l5 4 5-4c4-4-1-8-5-5z" fill="#f3e7d6"/></svg>`,
+    iced:`<svg viewBox="0 0 100 100"><path d="M26 22h48l-7 66H33z" fill="rgba(255,255,255,.7)" stroke="#fff" stroke-width="3"/><path d="M29 44h42l-5 42H34z" fill="#b07a4b"/><rect x="36" y="48" width="12" height="12" rx="2" fill="#fff" opacity=".7"/><rect x="52" y="56" width="11" height="11" rx="2" fill="#fff" opacity=".7"/><rect x="56" y="6" width="6" height="40" rx="3" fill="#5b8fd9" transform="rotate(10 59 26)"/></svg>`,
+    shake:`<svg viewBox="0 0 100 100"><path d="M28 30c0-14 44-14 44 0z" fill="#fff"/><circle cx="50" cy="16" r="6" fill="#e2485f"/><path d="M24 32h52l-8 58H32z" fill="#f7a8b5"/><rect x="58" y="4" width="5" height="30" rx="2" fill="#7fc8a9" transform="rotate(12 60 20)"/></svg>`,
+    mojito:`<svg viewBox="0 0 100 100"><path d="M26 18h48l-6 72H32z" fill="rgba(255,255,255,.6)" stroke="#fff" stroke-width="3"/><path d="M29 36h42l-4 52H33z" fill="#f48a9b" opacity=".85"/><circle cx="42" cy="58" r="4" fill="#fff" opacity=".8"/><circle cx="56" cy="70" r="3" fill="#fff" opacity=".8"/><path d="M40 40c6-8 14-6 14 0-6 4-12 4-14 0z" fill="#3d9b67"/><path d="M56 30a10 10 0 0 1 16 0z" fill="#e2485f"/></svg>`,
+    brownie:`<svg viewBox="0 0 100 100"><path d="M18 52l32-16 32 16-32 16z" fill="#7a4526"/><path d="M18 52v16l32 16V68z" fill="#4e2a17"/><path d="M82 52v16L50 84V68z" fill="#5e331c"/><path d="M22 50c8-4 14 2 22-2s14 2 22-2 10 0 14 2l-30 14z" fill="#e6b17c"/><path d="M28 50l4-3M40 47l3-2M54 46l4-2M64 49l4-2" stroke="#c98a4b" stroke-width="2"/></svg>`,
+    croissant:`<svg viewBox="0 0 100 100"><path d="M14 64c6-24 26-38 36-38s30 14 36 38c-8-4-14-4-18 0-6-10-12-14-18-14s-12 4-18 14c-4-4-10-4-18 0z" fill="#d99a5b"/><path d="M38 34c4 10 4 22 2 30M62 34c-4 10-4 22-2 30M50 28v34" stroke="#a86a33" stroke-width="3" fill="none"/></svg>`
+  };
+  const grid = document.getElementById('grid');
+  const label = {coffee:"Coffee", cold:"Shakes & Coolers", dessert:"Dessert"};
+  function render(f){
+    grid.innerHTML = items.filter(i => f==='all' || i.c===f).map((i,idx)=>`
+      <div class="item" style="animation-delay:${idx*50}ms">
+        <div class="art" style="background:${i.bg}">${art[i.k]}</div>
+        ${i.pop ? '<span class="tag">★ Popular</span>' : `<span class="tag cat">${label[i.c]}</span>`}
+        <h4>${i.n}</h4><p>${i.d}</p>
+      </div>`).join('');
+  }
+  render('all');
+  document.getElementById('tabs').addEventListener('click', e=>{
+    if(!e.target.matches('.tab')) return;
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    e.target.classList.add('active'); render(e.target.dataset.f);
+  });
+
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', ()=> nav.classList.toggle('scrolled', scrollY > 40));
+
+  const io = new IntersectionObserver(es => es.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      e.target.querySelectorAll('.bar i').forEach(b=> b.style.width = b.dataset.w);
+      io.unobserve(e.target);
+    }
+  }), {threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
